@@ -1,4 +1,8 @@
 import { profile } from "@/data/profile";
+import { Agent } from "@/components/agent/Agent";
+import { Altimeter } from "@/components/skydive/Altimeter";
+import { ClickEffects } from "@/components/skydive/ClickEffects";
+import { SkyBackground } from "@/components/skydive/SkyBackground";
 
 const sections = [
   { id: "about", label: "about" },
@@ -29,6 +33,10 @@ function Tag({ children }: { children: React.ReactNode }) {
 export default function Home() {
   return (
     <>
+      <SkyBackground />
+      <Altimeter />
+      <ClickEffects />
+      <Agent />
       <header className="sticky top-0 z-10 border-b border-border/60 bg-background/80 backdrop-blur">
         <nav className="mx-auto flex max-w-4xl items-center justify-between px-6 py-4 font-mono text-sm">
           <a href="#top" className="text-foreground hover:text-accent">
@@ -50,7 +58,7 @@ export default function Home() {
         <section className="fade-up flex min-h-[80vh] flex-col justify-center py-20">
           <p className="mb-4 font-mono text-sm text-accent">$ whoami</p>
           <h1 className="text-5xl font-semibold tracking-tight sm:text-7xl">{profile.name}</h1>
-          <p className="mt-4 text-xl text-muted sm:text-2xl">
+          <p className="mt-4 text-xl text-foreground/75 sm:text-2xl">
             {profile.role} · {profile.location}
           </p>
           <p className="mt-6 max-w-xl text-lg">{profile.tagline}</p>
@@ -191,7 +199,7 @@ export default function Home() {
       </main>
 
       <footer className="border-t border-border py-8 text-center font-mono text-xs text-muted">
-        built with next.js + tailwind
+        built with next.js + tailwind · you landed safely
       </footer>
     </>
   );

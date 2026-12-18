@@ -5,7 +5,7 @@
   --surface: #12151a;
   --border: #22272f;
   --foreground: #e6e8eb;
-  --muted: #8b939e;
+  --muted: #9ba5b1;
   --accent: #7ee787;
 }
 
@@ -21,8 +21,13 @@
 }
 
 html {
-  scroll-behavior: smooth;
   color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -51,5 +56,93 @@ body {
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Skydive: clouds drift sideways while you fall */
+@media (prefers-reduced-motion: no-preference) {
+  .sky-drift-slow {
+    animation: sky-drift 90s linear infinite alternate;
+  }
+  .sky-drift {
+    animation: sky-drift 60s linear infinite alternate;
+  }
+  .sky-drift-fast {
+    animation: sky-drift 40s linear infinite alternate;
+  }
+}
+
+@keyframes sky-drift {
+  from {
+    translate: -4vw 0;
+  }
+  to {
+    translate: 4vw 0;
+  }
+}
+
+/* Guide agent */
+.agent-orb {
+  background: radial-gradient(circle at 35% 30%, #c9f7cf, var(--accent) 45%, #2f9e44 100%);
+  box-shadow:
+    0 0 0 1px rgb(126 231 135 / 0.4),
+    0 0 24px rgb(126 231 135 / 0.55),
+    0 8px 24px rgb(0 0 0 / 0.4);
+  transition: transform 0.15s ease;
+}
+
+.agent-orb:hover {
+  transform: scale(1.08);
+}
+
+.agent-orb:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .agent-orb {
+    animation: agent-bob 3s ease-in-out infinite;
+  }
+  .agent-eye {
+    animation: agent-blink 5s infinite;
+  }
+  .agent-tip,
+  .agent-panel {
+    animation: fade-up 0.25s ease-out both;
+  }
+  .agent-listening {
+    animation: agent-pulse 1.2s ease-in-out infinite;
+  }
+}
+
+@keyframes agent-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -5px;
+  }
+}
+
+@keyframes agent-blink {
+  0%,
+  94%,
+  100% {
+    scale: 1 1;
+  }
+  97% {
+    scale: 1 0.1;
+  }
+}
+
+@keyframes agent-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(126 231 135 / 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgb(126 231 135 / 0);
   }
 }
